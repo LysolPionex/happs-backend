@@ -1,2 +1,15 @@
 //connect to happs postgres db
 psql -h happs-db.czug0mqkecq1.us-east-2.rds.amazonaws.com -U happsadmin -d postgres
+
+
+//   git
+//commit and push changes
+git add .
+git commit -m "description"
+git push origin feature/auth
+
+//pull new changes
+git pull origin feature/auth
+
+//make new branch called timeline and get on it
+git checkout -b feature/timeline
