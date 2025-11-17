@@ -18,7 +18,15 @@ aws.s3.bucket=happs-timeline-media-bucket-lysolpionex
 aws.s3.region=us-east-2
 
 # Spring Data JPA (PostgreSQL, for future DB setup)
-spring.datasource.url=jdbc:postgresql://happs-db.czug0mqkecq1.us-east-2.rds.amazonaws.com:5432/postgres
-spring.datasource.username=<rds-username>
-spring.datasource.password=<rds-password>
+#spring.datasource.url=jdbc:postgresql://happs-db.czug0mqkecq1.us-east-2.rds.amazonaws.com:5432/postgres
+#spring.datasource.username=<rds-username>
+#spring.datasource.password=<rds-password>
+#spring.jpa.hibernate.ddl-auto=update
+
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 spring.jpa.hibernate.ddl-auto=update
+spring.h2.console.enabled=true

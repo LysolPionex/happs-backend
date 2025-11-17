@@ -12,7 +12,7 @@ import com.LysolPionex.happs.Event;
 @Repository
 public interface EventRepository extends JpaRepository<Event, UUID>{
     List<Event> findByTimelineId(UUID timelineId);
-    List<Event> findByUserId(UUID userId);
+    List<Event> findByUserUserId(UUID userId);
     List<Event> findByEventTimeBetween(Instant start, Instant end);
     
 }

@@ -11,7 +11,7 @@ import com.LysolPionex.happs.Timeline;
 
 @Repository
 public interface TimelineRepository extends JpaRepository<Timeline, UUID>{
-    List<Timeline> findByOwnerId(UUID ownerId);
-    Optional<Timeline> findByOwnerIdAndName(UUID ownerId, String name);
+    List<Timeline> findByOwnerUserId(UUID ownerId);
+    Optional<Timeline> findByOwnerUserIdAndName(UUID ownerId, String name);
     List<Timeline> findByNameContainingIgnoreCase(String name);
 }

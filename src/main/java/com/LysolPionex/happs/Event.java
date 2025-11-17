@@ -70,21 +70,21 @@ public class Event {
         this.id = id;
     }
 
-    public User getUserId() {
+    public User getUser() {
         return user;
     }
 
-    public void setUserId(User user) {
+    public void setUser(User user) {
         this.user = user;
     }
 
 
-    public Timeline getTimelineId() {
+    public Timeline getTimeline() {
         return timeline;
     }
 
 
-    public void setTimelineId(Timeline timeline) {
+    public void setTimeline(Timeline timeline) {
         this.timeline = timeline;
     }
 
