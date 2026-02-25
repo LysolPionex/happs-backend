@@ -34,13 +34,6 @@ public class User {
     
     public User() {}
     
-    public User(String email, String username) {
-        this.userId = UUID.randomUUID();
-        this.email = email;
-        this.username = username;
-        this.createdAt = Instant.now();
-    }
-    
     @PrePersist
     private void prePersist() {
         this.createdAt = Instant.now();
