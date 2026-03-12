@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +22,15 @@ public class TimelineController {
     @Autowired
     private TimelineRepository timelineRepository;
     
+    @PostMapping
+    public ResponseEntity<Timeline> createTimeline(@RequestBody Timeline timeline){
+        if(timeline.getOwner() == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        Timeline savedTimeline = timelineRepository.save(timeline);
+        return ResponseEntity.ok(savedTimeline);
+    }
+
     @GetMapping
     public List<Timeline> getAllTimelines(){
         return timelineRepository.findAll();

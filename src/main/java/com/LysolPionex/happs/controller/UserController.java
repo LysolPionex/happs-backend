@@ -24,6 +24,9 @@ public class UserController {
     
     @PostMapping
     public ResponseEntity<User> createUser(@RequestBody User user){
+        if(user.getEmail() == null || user.getUsername() == null) {
+            return ResponseEntity.badRequest().build();
+        }
         User savedUser = userRepository.save(user);
         return ResponseEntity.ok(savedUser);
     }

@@ -21,7 +21,7 @@ public class Event {
     
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    private UUID eventId;
     
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -40,7 +40,7 @@ public class Event {
     private Instant eventTime;
     
     @Column(unique = false, nullable = false)
-    private String title;
+    private String name;
     
     //other attributes
     //description
@@ -54,20 +54,20 @@ public class Event {
     
     public Event(User user, Timeline timeline, Instant eventTime, String title) {
         super();
-        this.id = UUID.randomUUID();
+        this.eventId = UUID.randomUUID();
         this.user = user;
         this.timeline = timeline;
         this.createdAt = Instant.now();
         this.eventTime = eventTime;
-        this.title = title;
+        this.name = title;
     }
 
-    public UUID getId() {
-        return id;
+    public UUID getEventId() {
+        return eventId;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
+    public void setEventId(UUID id) {
+        this.eventId = id;
     }
 
     public User getUser() {
@@ -99,13 +99,13 @@ public class Event {
     }
 
 
-    public String getTitle() {
-        return title;
+    public String getName() {
+        return name;
     }
 
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public Instant getCreatedAt() {
